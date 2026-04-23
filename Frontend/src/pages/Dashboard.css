@@ -1,0 +1,162 @@
+/* ========================================
+   DASHBOARD PAGE
+   ======================================== */
+
+.dashboard-page {
+  min-height: 100vh;
+  padding-top: var(--navbar-height);
+}
+
+.dashboard-search-header {
+  padding: 24px 0 8px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: var(--navbar-height);
+  z-index: 10;
+}
+
+.dashboard-content {
+  display: flex;
+  gap: 24px;
+  padding-top: 16px;
+  padding-bottom: 40px;
+  min-height: calc(100vh - var(--navbar-height) - 120px);
+}
+
+/* Job Feed */
+.job-feed {
+  flex: 1;
+  min-width: 0;
+}
+
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.feed-info h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.feed-count {
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.feed-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.export-btn {
+  padding: 8px 18px !important;
+  font-size: 0.82rem !important;
+}
+
+.view-toggle {
+  display: flex;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 2px;
+}
+
+.view-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  transition: all var(--transition-fast);
+}
+.view-btn.active {
+  background: var(--bg-card);
+  color: var(--accent-primary);
+  box-shadow: var(--shadow-sm);
+}
+.view-btn:hover:not(.active) {
+  color: var(--text-secondary);
+}
+
+/* Job Grid */
+.job-grid {
+  display: grid;
+  gap: 16px;
+}
+.job-grid.grid {
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+.job-grid.list {
+  grid-template-columns: 1fr;
+}
+
+/* Empty / Error States */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+.empty-state .empty-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+.empty-state.initial .empty-icon {
+  color: var(--accent-primary);
+  opacity: 0.4;
+}
+.empty-state h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.empty-state p {
+  font-size: 0.9rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.search-error {
+  text-align: center;
+  padding: 32px 20px;
+  background: color-mix(in srgb, var(--accent-warning) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-warning) 20%, transparent);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+.search-error .error-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+.search-error p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-content {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .job-grid.grid {
+    grid-template-columns: 1fr;
+  }
+  .feed-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
